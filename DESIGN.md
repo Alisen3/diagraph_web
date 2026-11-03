@@ -38,6 +38,15 @@ The curation return edge is highlighted only at the approval-completed stage. Se
 
 `case-demo.tsx` uses four fictional records: a consultation, lab report, prescription and follow-up. Users add records, inspect their fictional sources and switch between patient and doctor views. There are no disease-specific scenarios, diagnostic percentages or fabricated model outputs. The entire walkthrough is labelled as an example.
 
+## Prototype (`/demo`)
+
+One synthetic patient (type 2 diabetes on long-term metformin, new foot symptoms, rising MCV) runs through every screen, so the timeline, records, graphs and reasoning agree. Lab report text is generated from the result series to keep reports and charts identical.
+
+- Patient: overview, records with plain-language explanations and original sources (one Turkish note with a hand-written translation), and a health map showing only record-backed connections.
+- Clinician: overview with simulated review flags and lab trends, records with codes, a knowledge graph separating the patient record (solid) from illustrative general knowledge (dashed) and simulated mappings (dotted), and a clinical reasoning example with hypotheses, evidence, gaps and suggested investigations. No probabilities; review choices are local and unsaved.
+
+The sidebar shell, cards, timeline, trend chart, record browser and graph view are shared between roles. Record and node selection live in the URL. Node types use colour plus shape; the palette was checked for colour-vision separation in both themes. When the graph panel cannot sit beside the graph it opens as a drawer.
+
 ## Shared components
 
 `site-chrome.tsx` owns the header/footer and SVG icons. `project-data.ts` owns team and external resource links. `motion.tsx` supplies theme switching, heading reveals and team navigation. Source names link directly to their maintainers without lengthy database descriptions or implied partnerships.

@@ -14,6 +14,9 @@ npm run build
 - `/`: product, fictional walkthrough, agent workflows, sources, evaluation and team.
 - `/privacy`: privacy approach for the product in development.
 - `/project`: academic overview, documents and repository links.
+- `/demo`: interactive frontend prototype with separate patient (`/demo/patient`) and clinician (`/demo/doctor`) interfaces, built on one synthetic patient.
+
+The prototype has no backend. All data comes from `app/demo/_data/`: the hand-written synthetic record, the graph and the simulated reasoning example. Pages read it only through `app/demo/_data/api.ts`, which is the place to connect real APIs, a database or agents later. The patient interface never receives clinician summaries, knowledge links or reasoning content.
 
 Content is based on the [project brief](https://docs.google.com/document/d/1XvnjB-F8EYGePmNms8QoD052MrQVGYSTBpURIPuRWoE/edit), with the user's product-copy revisions. The course's [deliverables guide](https://www.cs.bilkent.edu.tr/~cs4912/current/CS491_deliverables.html) informed the separate Project page. Its heading is older than the current 2026–27 main course page. Report links should be added as files become available; no reports are fabricated or marked complete.
 

@@ -20,7 +20,7 @@ export function Header() {
 
 export function Footer() {
   return <footer className="wrap foot">
-    <div className="footer-top"><Wordmark /><p>One record. A shared understanding.</p><nav aria-label="Footer navigation"><Link href="/privacy">Privacy</Link><Link href="/project">Project</Link><a href="https://github.com/Alisen3/diagraph">GitHub <Arrow diagonal /></a></nav></div>
+    <div className="footer-top"><Wordmark /><p>One record. A shared understanding.</p><nav aria-label="Footer navigation"><Link href="/demo">Prototype</Link><Link href="/privacy">Privacy</Link><Link href="/project">Project</Link><a href="https://github.com/Alisen3/diagraph">GitHub <Arrow diagonal /></a></nav></div>
     <div className="footer-bottom"><p>In development · Bilkent University · 2026–2027</p><p>Research prototype. Not for clinical use.</p></div>
   </footer>;
 }
