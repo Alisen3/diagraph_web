@@ -27,4 +27,4 @@ Ali Şen, Asya Ünal, Bilgehan Akın, Bora Balcı, Elif Su Temirel.
 
 Supervisor: Cevdet Aykanat. Innovation expert: Can Koyuncu.
 
-Changes are local until explicitly published. Check hosting configuration before deployment. The existing Next.js 16.4.0 dependency reports a security advisory; upgrade separately before deployment.
+Changes are local until explicitly published. Check hosting configuration before deployment. Run `npm audit` before deployment.
