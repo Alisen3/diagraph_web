@@ -252,6 +252,7 @@ b,strong { font-weight: 500; }
 .ranking { display: grid; gap: 18px; margin-top: 22px; }
 .ranking li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-size: 15px; line-height: 1.4; }
 .ranking i { grid-column: 1/-1; height: 2px; min-width: 2px; background: var(--color-saffron-spark); }
+.review-question small { display: block; margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--color-ash-gray); }
 .answers { display: flex; gap: 10px; margin-top: 14px; }
 .answers button { min-height: 44px; padding: 0 20px; border: 1px solid var(--faint); border-radius: 999px; background: none; color: var(--color-bone-white); font-size: 13px; cursor: pointer; }
 .answers button:hover { border-color: var(--color-saffron-spark); }

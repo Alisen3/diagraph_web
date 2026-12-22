@@ -36,7 +36,7 @@ In Curate, the return edge is highlighted only at the approval-completed stage. 
 
 ## Interactive example
 
-`case-demo.tsx` follows the app's fictional patient, Ayşe. The doctor view stays locked until she gives access, attempts and reads appear in her access log, and answering the suggested question changes the ranking. Wording and percentages are saved from a run of the app (`python -m diagraph.api.demo --world graph`, commit 88930b2); refresh them if the app's graph or settings change. The patient view never shows a diagnosis. The entire walkthrough is labelled as an example.
+`case-demo.tsx` follows the app's fictional patient, Ayşe. The doctor view stays locked until she gives access, attempts and reads appear in her access log, and answering the suggested question changes the ranking. The example names Ayşe and Dr Kaya instead of saying "you", so visitors know whose view they are reading. Findings and percentages are saved from a run of the app (`python -m diagraph.api.demo --world graph`, commit 88930b2); refresh them if the app's graph or settings change. The patient view never shows a diagnosis. The entire walkthrough is labelled as an example.
 
 ## Shared components
 
