@@ -11,13 +11,13 @@ npm run build
 
 ## Pages and scope
 
-- `/`: product, fictional walkthrough, agent workflows, sources, evaluation and team.
+- `/`: product, patient and doctor views, fictional walkthrough, workflows, sources, results so far and team.
 - `/privacy`: privacy approach for the product in development.
 - `/project`: academic overview, documents and repository links.
 
 Content is based on the [project brief](https://docs.google.com/document/d/1XvnjB-F8EYGePmNms8QoD052MrQVGYSTBpURIPuRWoE/edit), with the user's product-copy revisions. The course's [deliverables guide](https://www.cs.bilkent.edu.tr/~cs4912/current/CS491_deliverables.html) informed the separate Project page. Its heading is older than the current 2026–27 main course page. Report links should be added as files become available; no reports are fabricated or marked complete.
 
-The interactive walkthrough contains fictional records and predetermined copy, not clinical inference. The agent animation illustrates the planned information flow and clinician approval gate. All medical capabilities are in development; no evaluation results or regulatory approval are claimed.
+The interactive walkthrough replays saved output from the DiaGraph prototype for its fictional demo patient; nothing is computed on the site. The workflow figure illustrates what the prototype does. Results are described without accuracy numbers until the team agrees to publish them. No clinical accuracy or regulatory approval is claimed.
 
 A single continuous brain/body/graph animation follows illustration space in the layout. Transparent rendering and soft particle fading keep text clear without opaque cover panels. See `DESIGN.md` for layout, animation and interaction details.
 
@@ -27,4 +27,4 @@ Ali Şen, Asya Ünal, Bilgehan Akın, Bora Balcı, Elif Su Temirel.
 
 Supervisor: Cevdet Aykanat. Innovation expert: Can Koyuncu.
 
-Changes are local until explicitly published. Check hosting configuration before deployment. The existing Next.js 16.4.0 dependency reports a security advisory; upgrade separately before deployment.
+Changes are local until explicitly published. Check hosting configuration before deployment. Run `npm audit` before deployment.

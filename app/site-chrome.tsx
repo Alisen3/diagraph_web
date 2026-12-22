@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "./logo";
 import { ThemeToggle } from "./motion";
 
 export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -6,13 +7,13 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 }
 
 export function Wordmark() {
-  return <Link href="/" className="wordmark" aria-label="DiaGraph home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 4 16 5-10 12L4 4Z" stroke="currentColor" strokeWidth="1.4"/><path d="m4 4 9 8 7-3m-7 3-3 9" stroke="currentColor" strokeWidth="1.4"/><circle cx="13" cy="12" r="2" fill="currentColor"/></svg>DiaGraph</Link>;
+  return <Link href="/" className="wordmark" aria-label="DiaGraph home"><Logo /></Link>;
 }
 
 export function Header() {
   return <header className="wrap nav">
     <Wordmark />
-    <nav aria-label="Main navigation"><Link href="/#patients">For patients</Link><Link href="/#clinicians">For doctors</Link><Link href="/#how">How it works</Link><Link href="/#team">Team</Link></nav>
+    <nav aria-label="Main navigation"><Link href="/#walkthrough">Example</Link><Link href="/#how">How it works</Link><Link href="/#research">Results</Link><Link href="/#team">Team</Link></nav>
     <ThemeToggle />
     <Link href="/project" className="nav-project">Project <Arrow diagonal /></Link>
   </header>;
@@ -20,7 +21,7 @@ export function Header() {
 
 export function Footer() {
   return <footer className="wrap foot">
-    <div className="footer-top"><Wordmark /><p>One record. A shared understanding.</p><nav aria-label="Footer navigation"><Link href="/privacy">Privacy</Link><Link href="/project">Project</Link><a href="https://github.com/Alisen3/diagraph">GitHub <Arrow diagonal /></a></nav></div>
+    <div className="footer-top"><Wordmark /><p>One record. A shared understanding.</p><nav aria-label="Footer navigation"><Link href="/privacy">Privacy</Link><Link href="/project">Project</Link><a href="https://github.com/Alisen3/diagraph_web">GitHub <Arrow diagonal /></a></nav></div>
     <div className="footer-bottom"><p>In development · Bilkent University · 2026–2027</p><p>Research prototype. Not for clinical use.</p></div>
   </footer>;
 }
