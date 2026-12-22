@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "./logo";
 import { ThemeToggle } from "./motion";
 
 export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -6,7 +7,7 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 }
 
 export function Wordmark() {
-  return <Link href="/" className="wordmark" aria-label="DiaGraph home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 4 16 5-10 12L4 4Z" stroke="currentColor" strokeWidth="1.4"/><path d="m4 4 9 8 7-3m-7 3-3 9" stroke="currentColor" strokeWidth="1.4"/><circle cx="13" cy="12" r="2" fill="currentColor"/></svg>DiaGraph</Link>;
+  return <Link href="/" className="wordmark" aria-label="DiaGraph home"><Logo /></Link>;
 }
 
 export function Header() {
