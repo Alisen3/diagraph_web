@@ -122,12 +122,13 @@ const P = (w: Pose["w"], explode: number, x: number, rotY: number, scale: number
 const BRAIN: Pose["w"] = [1, 0, 0], BODYW: Pose["w"] = [0, 1, 0], GRAPH: Pose["w"] = [0, 0, 1];
 
 // Each section marks itself with data-scene; the scene settles into its pose when that section is centred.
+// While hidden (fade 0) it has no shape or place of its own: see `between`.
 const POSES: Record<string, Pose> = {
   hero: P(BRAIN, 0, 0, 0.55, 1.35),
   intro: P(BRAIN, 0.15, 0, -0.35, 1),
   patients: P(BODYW, 0, 0, 0.15, 1.3, { rotX: 0.02 }),
   clinicians: P(GRAPH, 0, 0, -0.12, 1.25, { rotX: 0.04 }),
-  case: P(BODYW, 0.2, 0, 0, 1, { fade: 0 }),
+  case: P(GRAPH, 0.2, 0, 0, 1, { fade: 0 }),
   how: P(GRAPH, 0, 0, 0.12, 1.25, { rotX: 0.03, pulse: 1 }),
   measure: P(GRAPH, 0.15, 0, 0, 1, { fade: 0 }),
   team: P(BRAIN, 0.15, 0, -0.4, 1, { fade: 0 }),
@@ -137,7 +138,11 @@ const POSES: Record<string, Pose> = {
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function blend(a: Pose, b: Pose, t: number): Pose {
+const HOLD = 0.2; // share of the scroll, at each end, where a shape stays whole
+
+function blend(a: Pose, b: Pose, scrolled: number): Pose {
+  const travel = smooth(scrolled); // position follows the page throughout, so holding a shape never makes it drift
+  const t = Math.min(1, Math.max(0, (scrolled - HOLD) / (1 - 2 * HOLD)));
   const s = smooth(t);
   // scattering starts slowly and gathering finishes early
   const te = b.explode > a.explode ? t * t * t : 1 - (1 - t) ** 3;
@@ -147,9 +152,18 @@ function blend(a: Pose, b: Pose, t: number): Pose {
   return {
     w: [mix(a.w[0], b.w[0], sw), mix(a.w[1], b.w[1], sw), mix(a.w[2], b.w[2], sw)],
     explode: Math.max(mix(a.explode, b.explode, te), morph ? Math.sin(Math.PI * t) * 0.6 : 0),
-    x: mix(a.x, b.x, s), y: mix(a.y, b.y, s), rotY: mix(a.rotY, b.rotY, s), rotX: mix(a.rotX, b.rotX, s),
-    scale: mix(a.scale, b.scale, s), fade: mix(a.fade, b.fade, s), pulse: mix(a.pulse, b.pulse, s),
+    x: mix(a.x, b.x, travel), y: mix(a.y, b.y, travel), rotY: mix(a.rotY, b.rotY, travel), rotX: mix(a.rotX, b.rotX, travel),
+    scale: mix(a.scale, b.scale, travel), fade: mix(a.fade, b.fade, s), pulse: mix(a.pulse, b.pulse, s),
   };
+}
+
+// A hidden pose borrows shape and place from its visible neighbour, so shapes fade out where they are
+// and gather where they belong; the change from one to the other happens unseen.
+const borrow = (hidden: Pose, from: Pose): Pose => ({ ...hidden, w: from.w, x: from.x, y: from.y, scale: from.scale });
+function between(a: Pose, b: Pose, t: number): Pose {
+  if (!b.fade && a.fade) return blend(a, borrow(b, a), t);
+  if (!a.fade && b.fade) return blend(borrow(a, b), b, t);
+  return blend(a, b, t);
 }
 
 /* ---------- shaders ---------- */
@@ -448,7 +462,7 @@ export default function ParticleScene() {
       let pose = keys[keys.length - 1].pose;
       for (let i = 0; i < keys.length - 1; i++) {
         if (y < keys[i + 1].at) {
-          pose = blend(keys[i].pose, keys[i + 1].pose, THREE.MathUtils.clamp((y - keys[i].at) / Math.max(1, keys[i + 1].at - keys[i].at), 0, 1));
+          pose = between(keys[i].pose, keys[i + 1].pose, THREE.MathUtils.clamp((y - keys[i].at) / Math.max(1, keys[i + 1].at - keys[i].at), 0, 1));
           break;
         }
       }
@@ -479,10 +493,13 @@ export default function ParticleScene() {
 
     let elapsed = 0, previous = 0;
     const tick = (now: number) => {
-      // ease toward the scroll pose so movement feels weighted
-      const k = still || pausedRef.current ? 1 : 1 - Math.exp(-Math.min(now - previous || 16, 50) / 110);
-      for (const key of ["explode", "x", "y", "rotY", "rotX", "scale", "fade", "pulse"] as const) state[key] += (target[key] - state[key]) * k;
-      for (let i = 0; i < 3; i++) state.w[i] += (target.w[i] - state.w[i]) * k;
+      // ease toward the scroll pose so movement feels weighted; place keeps up with the page, the rest is softer
+      const ease = (ms: number) => still || pausedRef.current ? 1 : 1 - Math.exp(-Math.min(now - previous || 16, 50) / ms);
+      const unseen = state.fade < 0.02; // nothing to see: take the next place and shape at once
+      const place = unseen ? 1 : ease(110), soft = ease(200);
+      for (const key of ["x", "y", "scale"] as const) state[key] += (target[key] - state[key]) * place;
+      for (const key of ["explode", "rotY", "rotX", "fade", "pulse"] as const) state[key] += (target[key] - state[key]) * soft;
+      for (let i = 0; i < 3; i++) state.w[i] += (target.w[i] - state.w[i]) * (unseen ? 1 : soft);
       if (!still && !pausedRef.current) sway = { y: sway.y + (tiltY - sway.y) * 0.05, x: sway.x + (tiltX - sway.x) * 0.05 };
 
       if (!pausedRef.current && !still) elapsed += Math.min(now-previous,50)/1000;
