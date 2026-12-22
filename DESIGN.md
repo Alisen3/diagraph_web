@@ -6,7 +6,7 @@ A product website with an editorial black/white palette, Inter typography, viole
 
 ## Pages
 
-- `/`: product introduction, a fictional interactive walkthrough, patient and doctor views, workflows, linked knowledge sources, results so far (no accuracy numbers), team and closing.
+- `/`: product introduction, patient and doctor views, a fictional interactive walkthrough, workflows, linked knowledge sources, results so far (no accuracy numbers), team and closing.
 - `/privacy`: development approach, consent, view boundaries, provenance and review before real-world use. It does not claim regulatory certification or a launched health-data service.
 - `/project`: academic overview, project brief, repository, course link, report publication area and team. No fabricated report downloads or completion statuses.
 
@@ -21,6 +21,8 @@ https://www.cs.bilkent.edu.tr/~cs4912/current/CS491.html
 There are no opaque backgrounds or box shadows on copy. The particle shader fades out within a 72px feather around readable content, protecting paragraphs during transitions without hard rectangular cutouts. Full-width reading sections gently quiet the scene; the renderer is continuous rather than remounted per section. The How it works introduction has a dedicated graph area, followed by the existing interactive workflow.
 
 Particle outlines are finer and pointer response is restrained. Decorative floating labels are removed; the actual workflow carries its own meaningful labels. Body → graph links the patient's history to the doctor's connected evidence view.
+
+Each shape stays whole for the first and last fifth of the scroll between two sections (`HOLD`) and changes in between. A hidden scene borrows its shape and place from the visible neighbour, so shapes fade out where they are and gather where they belong. Position follows the page closely; fading, turning and gathering ease more slowly.
 
 The pause control freezes ambient particle movement without resetting its phase. Reduced-motion preferences are observed live, remove ambient movement/scattering, and render on layout/scroll changes. Rendering stops in hidden tabs. ResizeObserver keeps anchor positions correct when content changes. The renderer, observers and listeners are cleaned up on route changes; Privacy and Project do not mount a canvas.
 
@@ -40,4 +42,4 @@ In Curate, the return edge is highlighted only at the approval-completed stage. 
 
 ## Shared components
 
-`site-chrome.tsx` owns the header/footer and SVG icons. `project-data.ts` owns team and external resource links. `motion.tsx` supplies theme switching, heading reveals and team navigation. Source names link directly to their maintainers without lengthy database descriptions or implied partnerships.
+`site-chrome.tsx` owns the header/footer and SVG icons. `logo.tsx` holds the logo; its colours are set per theme in `globals.css` because the original navy is unreadable on black. `icon.svg` is the stethoscope alone and follows the system colour scheme. `project-data.ts` owns team and external resource links. `motion.tsx` supplies theme switching, heading reveals and team navigation. Source names link directly to their maintainers without lengthy database descriptions or implied partnerships.

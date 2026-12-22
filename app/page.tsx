@@ -40,11 +40,6 @@ export default function Home() {
         <div className="intro-grid"><h2 className="reveal"><Words text="Health happens over time. Records should connect." /></h2><div className="reveal fade"><p className="body">Visits, results and prescriptions are scattered across systems and years. DiaGraph brings them into one history, linking each finding to its source and to established medical knowledge.</p></div></div>
       </section>
 
-      <section id="walkthrough" data-scene="case" className="wrap walkthrough-section">
-        <div className="section-heading reveal"><p className="label">See the idea in action</p><h2><Words text="One record. Shared by choice." /></h2><p className="body">Ayşe is a fictional patient. Give her doctor access, see which diagnoses the evidence points to, then answer a question and watch the ranking change.</p></div>
-        <CaseDemo />
-      </section>
-
       <section id="patients" data-scene="patients" className="wrap product-section">
         <div className="scene-slot" data-visual="body" aria-hidden="true"/>
         <div className="block reveal"><p className="label">For patients</p><h2><Words text="Understand your own story." /></h2><p className="body">Read your record in plain language and see where each statement comes from.</p><p className="body">You choose which doctor can see it, and for how long. Stop access at any time, and check who has looked. Ranked diagnoses appear only in the doctor&apos;s view.</p></div>
@@ -53,6 +48,11 @@ export default function Home() {
       <section id="clinicians" data-scene="clinicians" className="wrap product-section">
         <div className="block reveal"><p className="label">For doctors</p><h2><Words text="More context. Clearer reasoning." /></h2><p className="body">See possible diagnoses ranked by how well they explain the patient&apos;s findings, with the evidence path behind each one. DiaGraph also suggests which question would help most next.</p><p className="body">Open the case graph to see why two things are connected and which source says so. You bring the clinical judgment.</p></div>
         <div className="scene-slot" data-visual="graph" aria-hidden="true"/>
+      </section>
+
+      <section id="walkthrough" data-scene="case" className="wrap walkthrough-section">
+        <div className="section-heading reveal"><p className="label">See the idea in action</p><h2><Words text="One record. Shared by choice." /></h2><p className="body">Ayşe is a fictional patient. Give her doctor access, see which diagnoses the evidence points to, then answer a question and watch the ranking change.</p></div>
+        <CaseDemo />
       </section>
 
       <section id="how" data-scene="how" className="wrap agents-section">

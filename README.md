@@ -11,7 +11,7 @@ npm run build
 
 ## Pages and scope
 
-- `/`: product, fictional walkthrough, patient and doctor views, workflows, sources, results so far and team.
+- `/`: product, patient and doctor views, fictional walkthrough, workflows, sources, results so far and team.
 - `/privacy`: privacy approach for the product in development.
 - `/project`: academic overview, documents and repository links.
 
