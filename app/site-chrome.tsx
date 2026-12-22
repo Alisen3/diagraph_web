@@ -12,7 +12,7 @@ export function Wordmark() {
 export function Header() {
   return <header className="wrap nav">
     <Wordmark />
-    <nav aria-label="Main navigation"><Link href="/#patients">For patients</Link><Link href="/#clinicians">For doctors</Link><Link href="/#how">How it works</Link><Link href="/#team">Team</Link></nav>
+    <nav aria-label="Main navigation"><Link href="/#walkthrough">Example</Link><Link href="/#how">How it works</Link><Link href="/#research">Results</Link><Link href="/#team">Team</Link></nav>
     <ThemeToggle />
     <Link href="/project" className="nav-project">Project <Arrow diagonal /></Link>
   </header>;
@@ -20,7 +20,7 @@ export function Header() {
 
 export function Footer() {
   return <footer className="wrap foot">
-    <div className="footer-top"><Wordmark /><p>One record. A shared understanding.</p><nav aria-label="Footer navigation"><Link href="/privacy">Privacy</Link><Link href="/project">Project</Link><a href="https://github.com/Alisen3/diagraph">GitHub <Arrow diagonal /></a></nav></div>
+    <div className="footer-top"><Wordmark /><p>One record. A shared understanding.</p><nav aria-label="Footer navigation"><Link href="/privacy">Privacy</Link><Link href="/project">Project</Link><a href="https://github.com/Alisen3/diagraph_web">GitHub <Arrow diagonal /></a></nav></div>
     <div className="footer-bottom"><p>In development · Bilkent University · 2026–2027</p><p>Research prototype. Not for clinical use.</p></div>
   </footer>;
 }

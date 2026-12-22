@@ -127,7 +127,7 @@ const POSES: Record<string, Pose> = {
   intro: P(BRAIN, 0.15, 0, -0.35, 1),
   patients: P(BODYW, 0, 0, 0.15, 1.3, { rotX: 0.02 }),
   clinicians: P(GRAPH, 0, 0, -0.12, 1.25, { rotX: 0.04 }),
-  case: P(GRAPH, 0.2, 0, 0, 1, { fade: 0 }),
+  case: P(BODYW, 0.2, 0, 0, 1, { fade: 0 }),
   how: P(GRAPH, 0, 0, 0.12, 1.25, { rotX: 0.03, pulse: 1 }),
   measure: P(GRAPH, 0.15, 0, 0, 1, { fade: 0 }),
   team: P(BRAIN, 0.15, 0, -0.4, 1, { fade: 0 }),

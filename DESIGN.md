@@ -6,7 +6,7 @@ A product website with an editorial black/white palette, Inter typography, viole
 
 ## Pages
 
-- `/`: product introduction, patient and doctor benefits, a fictional interactive record walkthrough, agent workflows, linked knowledge sources, plain-language evaluation goals, team and closing.
+- `/`: product introduction, a fictional interactive walkthrough, patient and doctor views, workflows, linked knowledge sources, results so far (no accuracy numbers), team and closing.
 - `/privacy`: development approach, consent, view boundaries, provenance and review before real-world use. It does not claim regulatory certification or a launched health-data service.
 - `/project`: academic overview, project brief, repository, course link, report publication area and team. No fabricated report downloads or completion statuses.
 
@@ -24,19 +24,19 @@ Particle outlines are finer and pointer response is restrained. Decorative float
 
 The pause control freezes ambient particle movement without resetting its phase. Reduced-motion preferences are observed live, remove ambient movement/scattering, and render on layout/scroll changes. Rendering stops in hidden tabs. ResizeObserver keeps anchor positions correct when content changes. The renderer, observers and listeners are cleaned up on route changes; Privacy and Project do not mount a canvas.
 
-## Agent workflow
+## Workflow figure
 
 `agent-graph.tsx` is an explanatory interaction, not a simulation of medical outputs. Each task has four named stages with matching highlighted connections:
 
-- Reason: read history → trace evidence → suggest next steps → clinician review.
-- Monitor: read dated results → compare over time → surface the change → doctor review.
-- Curate: gather evidence → propose a connection → clinician approval → update the graph after approval.
+- Read: open records → find findings → build the timeline → match to the graph, flagging terms with no clear match.
+- Reason: connect findings → weigh the evidence → suggest what's next → clinician review.
+- Curate: look for patterns in synthetic data → propose a connection → clinician approval → update the graph after approval.
 
-The curation return edge is highlighted only at the approval-completed stage. Selecting a step pauses playback; role controls, playback and individual steps are keyboard accessible. Automatic advancement only runs while visible, and is disabled under reduced motion.
+In Curate, the return edge is highlighted only at the approval-completed stage. Selecting a step pauses playback; role controls, playback and individual steps are keyboard accessible. Automatic advancement only runs while visible, and is disabled under reduced motion.
 
 ## Interactive example
 
-`case-demo.tsx` uses four fictional records: a consultation, lab report, prescription and follow-up. Users add records, inspect their fictional sources and switch between patient and doctor views. There are no disease-specific scenarios, diagnostic percentages or fabricated model outputs. The entire walkthrough is labelled as an example.
+`case-demo.tsx` follows the app's fictional patient, Ayşe. The doctor view stays locked until she gives access, attempts and reads appear in her access log, and answering the suggested question changes the ranking. Wording and percentages are saved from a run of the app (`python -m diagraph.api.demo --world graph`, commit 88930b2); refresh them if the app's graph or settings change. The patient view never shows a diagnosis. The entire walkthrough is labelled as an example.
 
 ## Shared components
 
