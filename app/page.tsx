@@ -5,7 +5,7 @@ import AgentGraph from "./agent-graph";
 import CaseDemo from "./case-demo";
 import { RevealObserver, TeamCarousel } from "./motion";
 import { Arrow, Header, Footer } from "./site-chrome";
-import { TEAM, KNOWLEDGE, CODES, DATASETS } from "./project-data";
+import { TEAM, KNOWLEDGE, TERMS, CODES, DATASETS } from "./project-data";
 
 const RESULTS = [
   ["Ranking", "Tested on published rare-disease cases, checking how high the confirmed diagnosis appears in the list."],
@@ -58,7 +58,7 @@ export default function Home() {
       <section id="how" data-scene="how" className="wrap agents-section">
         <div className="agent-intro"><div className="section-heading reveal"><p className="label">How it works</p><h2><Words text="From scattered records to clear evidence." /></h2><p className="body">DiaGraph reads a record, connects it to a sourced medical graph and ranks what could explain it. A panel of AI specialists that debates each case is also in the prototype. It is still experimental.</p></div><div className="scene-slot" data-visual="graph" aria-hidden="true"/></div>
         <AgentGraph />
-        <div className="source-strip"><p className="label">Building on established knowledge</p><div className="source-links">{KNOWLEDGE.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer">{name}<Arrow diagonal /></a>)}</div>{([["Linked to codes from",CODES],["Tested with",DATASETS]] as const).map(([label,items])=><div className="dataset-row" key={label}><span>{label}</span>{items.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer">{name}<Arrow diagonal /></a>)}</div>)}</div>
+        <div className="source-strip"><p className="label">Where the graph’s connections come from</p><div className="source-links">{KNOWLEDGE.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer">{name}<Arrow diagonal /></a>)}</div>{([["Starting list of terms from",TERMS],["Linked to codes from",CODES],["Tested with",DATASETS]] as const).map(([label,items])=><div className="dataset-row" key={label}><span>{label}</span>{items.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer">{name}<Arrow diagonal /></a>)}</div>)}</div>
       </section>
 
       <section id="research" data-scene="measure" className="wrap research-section">
